@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="Des mini-leçons pour comprendre le monde : géopolitique, énergie, économie et culture générale.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>Curiosité — apprendre un peu chaque jour</title>
+<style>
+:root{--ink:#102a43;--muted:#627d98;--paper:#f4f7fb;--card:#fff;--blue:#176b87;--mint:#dff4ee;--gold:#f3c969;--line:#e4ebf2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#102a43,#176b87);color:white;padding:25px 20px 30px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.3px;font-size:19px}.streak{font-size:13px;background:#ffffff20;padding:7px 10px;border-radius:20px}
+h1{font-size:28px;line-height:1.15;margin:25px 0 8px;max-width:340px}header p{margin:0;color:#d9e8f0;font-size:14px}
+main{max-width:760px;margin:auto;padding:18px 16px 100px}.section-title{font-size:18px;font-weight:800;margin:22px 2px 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-3px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:12px 10px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 8px}.chip{border:1px solid var(--line);background:white;color:var(--muted);border-radius:20px;padding:8px 13px;white-space:nowrap;font:inherit;font-size:13px}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}
+.lesson{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;display:flex;gap:14px;align-items:flex-start;box-shadow:0 3px 12px #102a4308}.emoji{width:48px;height:48px;display:grid;place-items:center;background:#edf5f8;border-radius:14px;font-size:25px;flex-shrink:0}.lesson h3{margin:0 0 4px;font-size:16px}.lesson p{margin:0;color:var(--muted);font-size:13px}.meta{display:flex;gap:10px;color:var(--muted);font-size:11px;margin-top:8px}.lesson button,.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:10px 13px;font-weight:700;font-size:13px;white-space:nowrap}
+button{cursor:pointer}.lesson button.done{background:#e2f4ec;color:#176044}
+.progress{height:7px;background:#e8eef3;border-radius:9px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:#32a889;width:0}
+.view{display:none}.view.active{display:block}.back{border:0;background:transparent;color:var(--blue);font-weight:700;padding:8px 0;margin-bottom:12px}
+.article{background:white;border:1px solid var(--line);border-radius:20px;padding:20px}.article .eyebrow{font-size:12px;color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.6px}.article h2{font-size:25px;line-height:1.2;margin:8px 0 12px}.article p{margin:12px 0}.callout{background:#edf6f7;border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px;margin:16px 0}.article h3{margin:22px 0 6px;font-size:17px}.quiz{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}.answer{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;padding:12px;border-radius:12px;margin:8px 0;color:var(--ink);font:inherit}.answer.correct{border-color:#2b9b75;background:#e7f6ef}.answer.wrong{border-color:#d66;background:#fff0f0}.feedback{font-size:14px;margin:10px 0;color:var(--muted);min-height:22px}.primary{padding:13px 18px;font-size:15px;width:100%;margin-top:14px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:35px;padding:10px 15px calc(10px + env(safe-area-inset-bottom));z-index:5}
+footer button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;display:grid;gap:2px;justify-items:center}footer button strong{font-size:20px}footer button.active{color:var(--blue);font-weight:800}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+@media(min-width:650px){header{padding-left:max(24px,calc((100vw - 720px)/2));padding-right:max(24px,calc((100vw - 720px)/2))}.lesson{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">✦ CURIOSITÉ</div><div class="streak" id="streak">✨ Ton espace d’apprentissage</div></div>
+ <h1>Comprendre le monde, un peu chaque jour.</h1>
+ <p>Des leçons de 5 à 10 minutes, sans pression et à ton rythme.</p>
+</header>
+<main>
+ <section id="home" class="view active">
+  <div class="section-title">Ton tableau de bord</div>
+  <div class="stats">
+   <div class="stat"><b id="countDone">0</b><span>LEÇONS TERMINÉES</span></div>
+   <div class="stat"><b id="countPoints">0</b><span>POINTS GAGNÉS</span></div>
+   <div class="stat"><b>5–10</b><span>MIN / LEÇON</span></div>
+  </div>
+  <div class="section-title">Explorer les thèmes</div>
+  <div class="tabs" id="filters">
+   <button class="chip active" data-filter="Tous">Tout</button><button class="chip" data-filter="Géopolitique">🌍 Géopolitique</button><button class="chip" data-filter="Énergie">⚡ Énergie</button><button class="chip" data-filter="Économie">📈 Économie</button><button class="chip" data-filter="Sciences">🔬 Sciences</button><button class="chip" data-filter="Histoire">🏛️ Histoire</button>
+  </div>
+  <div class="section-title">À découvrir</div>
+  <div id="lessonList"></div>
+ </section>
+ <section id="detail" class="view">
+  <button class="back" id="backBtn">← Retour aux leçons</button>
+  <div id="article"></div>
+ </section>
+ <section id="progressView" class="view">
+  <div class="section-title">Ta progression</div>
+  <div class="article"><h2>Chaque leçon compte.</h2><p id="progressText">Tu n’as pas encore terminé de leçon. Choisis un sujet pour commencer.</p><div class="progress"><span id="progressBar"></span></div><h3>Leçons terminées</h3><div id="completedList" class="meta">Aucune pour le moment.</div></div>
+  <div class="section-title">Une habitude durable</div><div class="article"><p>Quelques minutes régulières valent mieux qu’une longue session occasionnelle. Reviens quand tu veux : ta progression reste enregistrée sur cet appareil.</p></div>
+ </section>
+ <section id="about" class="view">
+  <div class="section-title">À propos de Curiosité</div><div class="article"><h2>Apprendre pour mieux comprendre.</h2><p>Curiosité est une petite application gratuite de micro-apprentissage. Elle privilégie la géopolitique, l’énergie et l’économie, tout en gardant une place aux sciences, à l’histoire et à la culture générale.</p><p><b>Version 1.0</b> — prototype personnel, utilisable hors connexion après le premier chargement.</p><div class="callout">Les leçons sont des introductions pédagogiques, pas des conseils financiers ni des analyses d’actualité en temps réel. Pour les sujets qui évoluent rapidement, vérifie les informations avec des sources récentes.</div><p>Les résultats et la progression sont stockés localement dans le navigateur de ton téléphone.</p></div>
+ </section>
+</main>
+<footer>
+ <button class="active" data-view="home"><strong>⌂</strong>Accueil</button>
+ <button data-view="progressView"><strong>▥</strong>Progression</button>
+ <button data-view="about"><strong>ⓘ</strong>À propos</button>
+</footer>
+<script>
+const lessons = [
+{id:"lng",cat:"Géopolitique",emoji:"🌍",time:"7 min",level:"Intermédiaire",title:"Pourquoi le détroit d’Ormuz est-il si stratégique ?",intro:"Un passage maritime étroit, mais un enjeu énergétique mondial.",body:[
+["Un point de passage majeur","Le détroit d’Ormuz relie le golfe Persique au golfe d’Oman puis à l’océan Indien. Il constitue une voie de sortie essentielle pour les exportations d’hydrocarbures de plusieurs pays du Golfe."],
+["Pourquoi sa géographie compte","Le détroit est relativement étroit. Une perturbation du trafic peut donc avoir des effets disproportionnés : retards de livraison, hausse des coûts d’assurance et inquiétudes sur l’approvisionnement."],
+["Un enjeu qui dépasse le pétrole","Le gaz naturel liquéfié (GNL), notamment en provenance du Qatar, emprunte également cette route. Les marchés réagissent aux risques anticipés, parfois avant même qu’une interruption réelle ait lieu."],
+["À retenir","La sécurité d’un corridor maritime peut influencer les prix mondiaux de l’énergie. C’est un exemple de la manière dont géographie, économie et stratégie militaire se croisent."]
+],callout:"À distinguer : une hausse du prix du pétrole liée à une prime de risque n’implique pas nécessairement une pénurie physique immédiate.",q:"Pourquoi le détroit d’Ormuz est-il un point de vulnérabilité ?",opts:["Parce qu’il concentre une partie des flux énergétiques sur un passage étroit","Parce qu’il est le seul accès maritime à l’Europe","Parce qu’il relie directement la mer Noire au Pacifique"],correct:0,why:"Exact. La concentration des flux dans un passage étroit crée un risque de perturbation important."},
+{id:"elec",cat:"Énergie",emoji:"⚡",time:"8 min",level:"Intermédiaire",title:"Pourquoi le réseau électrique doit-il rester équilibré à chaque instant ?",intro:"L’électricité se stocke difficilement à grande échelle : production et consommation doivent s’équilibrer en permanence.",body:[
+["Une balance en temps réel","À l’échelle d’un réseau interconnecté, la puissance injectée doit correspondre à la puissance soutirée, en tenant compte des pertes. Si la consommation dépasse la production, la fréquence tend à baisser ; dans le cas inverse, elle tend à augmenter."],
+["La fréquence, indicateur collectif","En Europe continentale, la fréquence nominale est de 50 Hz. Elle reflète l’équilibre instantané du système. Les groupes de production, les réserves et les mécanismes de réglage contribuent à la maintenir proche de cette valeur."],
+["Le rôle des interconnexions","Les lignes entre pays permettent de mutualiser les moyens de production et les réserves. Mais elles ne suppriment pas les contraintes physiques : une ligne peut atteindre sa limite thermique ou devenir indisponible."],
+["Et les batteries ?","Les batteries apportent de la flexibilité rapide et déplacent de l’énergie dans le temps. Elles sont précieuses, mais ne remplacent pas à elles seules l’ensemble des moyens pilotables, des réseaux et de l’effacement."]
+],callout:"Analogie mécanique : imagine un système dont les apports et les prélèvements de débit doivent rester équilibrés. Un écart persistant fait évoluer l’état du système ; ici, c’est notamment la fréquence qui réagit.",q:"Si la consommation devient supérieure à la production, que tend à faire la fréquence ?",opts:["Elle augmente","Elle baisse","Elle reste toujours exactement à 50 Hz"],correct:1,why:"Exact. Un déficit de puissance active entraîne une baisse de fréquence, avant l’action des réserves et réglages."},
+{id:"infl",cat:"Économie",emoji:"📈",time:"6 min",level:"Débutant",title:"Inflation : pourquoi une baisse ne signifie pas que les prix baissent",intro:"La différence entre le niveau des prix et le rythme auquel ils augmentent.",body:[
+["Deux notions différentes","L’inflation mesure la hausse générale des prix sur une période. Si elle passe de 6 % à 2 %, les prix continuent généralement d’augmenter, mais moins vite."],
+["Un exemple simple","Un panier coûte 100 € puis augmente de 6 % : il vaut 106 €. L’année suivante, l’inflation tombe à 2 % : le panier passe à 108,12 €. L’inflation ralentit, mais le panier ne revient pas à 100 €."],
+["Quand parle-t-on de déflation ?","La déflation correspond à une baisse générale et durable du niveau des prix. Elle peut sembler favorable au consommateur, mais elle peut aussi conduire les ménages à reporter leurs achats et les entreprises à réduire leurs investissements."],
+["Le pouvoir d’achat","Il dépend de l’évolution des revenus par rapport aux prix. Si ton salaire augmente moins vite que les prix, ton pouvoir d’achat recule, même si l’inflation ralentit."]
+],callout:"Désinflation = les prix augmentent moins vite. Déflation = le niveau général des prix baisse.",q:"L’inflation passe de 5 % à 1 %. Que peut-on conclure ?",opts:["Les prix baissent de 4 %","Les prix augmentent encore, mais moins vite","Tous les prix sont désormais stables"],correct:1,why:"Exact. C’est une désinflation : le rythme de hausse ralentit, sans que le niveau des prix baisse nécessairement."},
+{id:"nuc",cat:"Énergie",emoji:"☢️",time:"8 min",level:"Intermédiaire",title:"Nucléaire : puissance installée et énergie produite, quelle différence ?",intro:"Un réacteur de forte puissance ne fonctionne pas nécessairement à pleine puissance toute l’année.",body:[
+["Puissance : une capacité à un instant donné","La puissance électrique, exprimée en MW ou GW, indique le rythme auquel une installation peut produire de l’énergie à un instant donné. C’est comparable au débit d’une pompe."],
+["Énergie : une quantité sur une durée","L’énergie produite s’exprime en MWh ou TWh. Une installation de 1 GW fonctionnant à pleine puissance pendant une heure produit 1 GWh."],
+["Le facteur de charge","Il rapporte l’énergie effectivement produite à celle qui aurait été produite en fonctionnant à puissance maximale sur toute la période. Il dépend des arrêts, de la maintenance, des contraintes et du pilotage."],
+["Pourquoi c’est important","Comparer deux technologies uniquement avec leur puissance installée peut être trompeur. Il faut aussi regarder leur disponibilité, leur profil de production, leur coût, leur flexibilité et leur complémentarité avec le réseau."]
+],callout:"Exemple : 1 GW disponible pendant 8 760 heures représente 8,76 TWh théoriques sur une année, avant arrêts et indisponibilités.",q:"Quelle unité mesure une quantité d’énergie produite ?",opts:["MW","MWh","MW par seconde"],correct:1,why:"Exact. Le MW mesure une puissance ; le MWh mesure une énergie."},
+{id:"trade",cat:"Géopolitique",emoji:"🚢",time:"7 min",level:"Intermédiaire",title:"À quoi servent les sanctions économiques ?",intro:"Un instrument de politique étrangère entre diplomatie, pression économique et effets secondaires.",body:[
+["L’objectif recherché","Les sanctions visent à modifier le comportement d’un État, d’une organisation ou de personnes ciblées, sans recourir directement à la force militaire. Elles peuvent limiter l’accès aux financements, aux technologies ou aux marchés."],
+["Des formes variées","Embargos, gels d’avoirs, restrictions financières, contrôles à l’exportation et interdictions de voyager sont autant d’outils possibles. Leur portée dépend des pays qui les appliquent et de leur coordination."],
+["Pourquoi leur efficacité est complexe","Une économie ciblée peut trouver de nouveaux partenaires, développer des circuits de contournement ou adapter sa production. Les sanctions peuvent aussi avoir des coûts pour les entreprises et consommateurs des pays qui les imposent."],
+["Un outil parmi d’autres","Les sanctions sont généralement plus efficaces lorsqu’elles s’inscrivent dans une stratégie cohérente, avec des objectifs explicites, une coalition suffisamment large et une voie de sortie diplomatique."]
+],callout:"Une sanction peut produire un coût économique sans nécessairement atteindre l’objectif politique recherché.",q:"Quel facteur peut limiter l’efficacité de sanctions ?",opts:["L’existence de partenaires commerciaux alternatifs","Le fait qu’elles soient toujours décidées par l’ONU","L’absence totale d’effets sur les pays qui les imposent"],correct:0,why:"Exact. Des partenaires alternatifs peuvent réduire l’isolement économique recherché."},
+{id:"rates",cat:"Économie",emoji:"🏦",time:"6 min",level:"Débutant",title:"Pourquoi les banques centrales augmentent-elles leurs taux ?",intro:"Le taux directeur influence le coût du crédit et contribue à maîtriser l’inflation.",body:[
+["Le mécanisme de base","Quand une banque centrale augmente ses taux directeurs, le financement des banques devient généralement plus coûteux. Cela tend à se répercuter sur les crédits accordés aux ménages et aux entreprises."],
+["Freiner la demande","Des crédits plus chers peuvent ralentir certains achats et investissements. La demande globale peut alors moins progresser, ce qui réduit progressivement les pressions sur les prix."],
+["Un arbitrage délicat","Un resserrement monétaire trop fort peut peser sur l’activité et l’emploi. Trop faible ou trop tardif, il peut laisser l’inflation s’installer. Les effets se transmettent avec des délais."],
+["Pas une commande directe sur les prix","Les taux ne contrôlent pas directement le prix du pétrole, une récolte ou une rupture logistique. Ils agissent surtout sur les conditions financières et la demande."]
+],callout:"La politique monétaire agit avec des délais : une décision prise aujourd’hui peut produire ses effets sur plusieurs trimestres.",q:"Quel est l’un des principaux canaux de transmission d’une hausse des taux ?",opts:["Rendre le crédit plus coûteux et freiner la demande","Augmenter automatiquement les salaires","Fixer directement le prix de l’électricité"],correct:0,why:"Exact. Le coût du crédit influence la consommation et l’investissement."},
+{id:"grid",cat:"Sciences",emoji:"🔌",time:"8 min",level:"Intermédiaire",title:"Pourquoi transporte-t-on l’électricité à très haute tension ?",intro:"Pour une même puissance, augmenter la tension permet de réduire le courant et les pertes Joule.",body:[
+["La relation fondamentale","En régime triphasé équilibré, la puissance active s’écrit P = √3 × U × I × cos φ. À puissance et facteur de puissance identiques, augmenter U réduit le courant I."],
+["Les pertes Joule","Dans un conducteur, les pertes par effet Joule sont proportionnelles à R × I². Diviser le courant par deux divise donc ces pertes par quatre, à résistance identique."],
+["Un compromis technique","La haute tension exige des isolations, des postes et des distances de sécurité adaptés. Le réseau combine donc différents niveaux de tension selon les distances, puissances et usages."],
+["Et les câbles souterrains ?","Leur capacité électrique et leur comportement réactif diffèrent de ceux des lignes aériennes. La capacité répartie d’un câble peut notamment produire de la puissance réactive capacitive, ce qui influence son exploitation."]
+],callout:"Le raisonnement est proche d’un réseau hydraulique : pour transférer un même débit de puissance, on cherche à limiter les pertes, mais chaque solution impose ses propres contraintes.",q:"À résistance identique, si le courant est divisé par deux, les pertes Joule sont :",opts:["Divisées par deux","Divisées par quatre","Multipliées par quatre"],correct:1,why:"Exact. Les pertes varient comme le carré du courant : (I/2)² = I²/4."},
+{id:"history",cat:"Histoire",emoji:"🏛️",time:"7 min",level:"Débutant",title:"La révolution industrielle a-t-elle commencé partout en même temps ?",intro:"Une transformation née dans un contexte précis, puis diffusée de manière inégale.",body:[
+["Un démarrage britannique","La première industrialisation démarre au Royaume-Uni au XVIIIe siècle, portée notamment par le charbon, les innovations textiles, la machine à vapeur, les capitaux et les marchés."],
+["Une diffusion progressive","La Belgique, la France, les régions allemandes puis d’autres espaces connaissent des trajectoires différentes. Les ressources, les institutions, les infrastructures et les choix politiques comptent."],
+["Plusieurs révolutions industrielles","On distingue souvent une première phase liée au charbon, à la vapeur et au textile, puis une deuxième associée à l’électricité, à la chimie et à l’acier. Les découpages varient selon les historiens."],
+["Une géographie durable","Les bassins industriels se développent souvent près des ressources, des voies de transport, des ports et des marchés. Cela contribue à façonner durablement les territoires."]
+],callout:"L’industrialisation n’est pas un événement unique : c’est un processus long, avec des rythmes et des formes différents selon les pays.",q:"Quel pays est généralement associé au démarrage de la première industrialisation ?",opts:["Le Royaume-Uni","Le Japon","Le Brésil"],correct:0,why:"Exact. Le Royaume-Uni est le berceau de la première industrialisation au XVIIIe siècle."}
+];
+const doneKey="curiosite_done_v1", pointsKey="curiosite_points_v1";
+let done=JSON.parse(localStorage.getItem(doneKey)||"[]"),points=Number(localStorage.getItem(pointsKey)||0),filter="Tous",current=null,answered=false;
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem(doneKey,JSON.stringify(done));localStorage.setItem(pointsKey,String(points));updateStats()}
+function updateStats(){$("#countDone").textContent=done.length;$("#countPoints").textContent=points;$("#progressText").textContent=`Tu as terminé ${done.length} leçon${done.length>1?"s":""} sur ${lessons.length}. Continue à explorer pour élargir tes connaissances.`;$("#progressBar").style.width=(done.length/lessons.length*100)+"%";$("#completedList").textContent=done.length?lessons.filter(l=>done.includes(l.id)).map(l=>l.title).join(" · "):"Aucune pour le moment."}
+function renderList(){let list=lessons.filter(l=>filter==="Tous"||l.cat===filter);$("#lessonList").innerHTML=list.map(l=>`<div class="lesson"><div class="emoji">${l.emoji}</div><div style="flex:1;min-width:0"><h3>${l.title}</h3><p>${l.intro}</p><div class="meta"><span>${l.cat}</span><span>• ${l.time}</span><span>• ${l.level}</span></div></div><button class="${done.includes(l.id)?"done":""}" data-open="${l.id}">${done.includes(l.id)?"Revoir ✓":"Découvrir"}</button></div>`).join("");document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openLesson(b.dataset.open))}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("footer button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo(0,0)}
+function openLesson(id){current=lessons.find(l=>l.id===id);answered=false;let l=current;$("#article").innerHTML=`<div class="article"><div class="eyebrow">${l.emoji} ${l.cat} · ${l.time} · ${l.level}</div><h2>${l.title}</h2><p><b>${l.intro}</b></p>${l.body.map((p,i)=>`<h3>${i+1}. ${p[0]}</h3><p>${p[1]}</p>`).join("")}<div class="callout">${l.callout}</div><div class="quiz"><div class="eyebrow">Vérifie ce que tu as retenu</div><h3>${l.q}</h3><div id="answers">${l.opts.map((o,i)=>`<button class="answer" data-answer="${i}">${o}</button>`).join("")}</div><div class="feedback" id="feedback"></div><button class="primary" id="finish" disabled>Terminer la leçon</button></div></div>`;document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(Number(b.dataset.answer)));$("#finish").onclick=()=>{if(!done.includes(l.id)){done.push(l.id);points+=10;save()}renderList();showView("home")};showView("detail")}
+function answer(n){if(answered)return;answered=true;let l=current,ok=n===l.correct;document.querySelectorAll("[data-answer]").forEach((b,i)=>{if(i===l.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong");b.disabled=true});$("#feedback").textContent=(ok?"Bonne réponse ! ":"Pas tout à fait. ")+l.why;$("#finish").disabled=false}
+$("#filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===b));renderList()});
+document.querySelectorAll("footer button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$("#backBtn").onclick=()=>showView("home");
+updateStats();renderList();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
