@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b3a">
+<meta name="description" content="Curiosité — apprendre à comprendre le monde.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Curiosité 4.0</title>
+<style>
+:root{--ink:#172b3a;--muted:#667783;--paper:#f4f2ec;--card:#fffefa;--line:#e4e1d8;--accent:#d56b45;--teal:#267c78;--blue:#dce9ec;--gold:#e8c77a;--shadow:0 12px 35px #172b3a12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+header{background:var(--ink);color:#fff;padding:22px max(20px,calc((100vw - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:-.7px}.brand small{display:block;font:11px system-ui;letter-spacing:2px;text-transform:uppercase;color:#b9c9cc}
+.header-right{font-size:12px;color:#cbd6d6;text-align:right}
+main{max-width:1050px;margin:auto;padding:22px 18px 100px}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 16px;scrollbar-width:none}
+nav button{white-space:nowrap;background:transparent;color:var(--muted);padding:10px 14px;border-radius:999px;font-weight:650}
+nav button.active{background:var(--ink);color:white}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;letter-spacing:-.5px}h1{font-size:clamp(30px,5vw,46px);margin:8px 0}h2{font-size:27px;margin:0 0 12px}h3{font-size:21px;margin:0 0 8px}
+p{margin:8px 0;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);font-weight:800}
+.hero{background:#e7ece8;border-radius:24px;padding:26px;display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center;margin-bottom:18px}
+.hero p{max-width:560px}.hero-mark{background:var(--ink);color:#fff;border-radius:18px;padding:22px;text-align:center}.hero-mark strong{font:44px Georgia;display:block}.hero-mark span{font-size:12px;color:#cbd6d6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow)}
+.card.soft{background:#edf1ed}.card.dark{background:var(--ink);color:#fff;border:0}.card.dark p{color:#cbd6d6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--accent);color:white;padding:12px 17px;border-radius:999px;font-weight:750;margin-top:12px}
+.btn.secondary{background:var(--ink)}.btn.ghost{background:#e9eeeb;color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{display:inline-block;background:#f2e6d9;color:#9c4d30;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.small{font-size:13px}
+.progress{height:8px;background:#e8e6df;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--teal);border-radius:9px}
+.answer{display:block;width:100%;text-align:left;padding:13px 15px;border:1px solid var(--line);background:#fffefa;border-radius:13px;margin:8px 0;color:var(--ink)}
+.answer.selected{border:2px solid var(--teal);background:#eaf3f0}.answer.correct{border:2px solid #2b8a63;background:#e8f4ec}.answer.wrong{border:2px solid #c45d4d;background:#f9ece8}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fffefa;color:var(--ink)}
+.feedback{padding:13px;border-radius:12px;background:#edf1ed;margin-top:12px}
+.radar-wrap{display:grid;grid-template-columns: minmax(0,1fr) minmax(180px,.8fr);gap:12px;align-items:center}
+canvas{width:100%;max-width:420px;display:block;margin:auto}
+.domain{display:flex;align-items:center;gap:9px;margin:9px 0;font-size:13px}.domain b{min-width:110px}.domain input{flex:1;accent-color:var(--teal)}
+.lesson{border-bottom:1px solid var(--line);padding:13px 0}.lesson:last-child{border:0}
+.tag{font-size:11px;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+footer{text-align:center;color:#8a9698;font-size:12px;padding:24px}
+.hidden{display:none!important}
+@media(max-width:680px){header{padding:18px}.hero{grid-template-columns:1fr;padding:20px}.hero-mark{display:none}.grid{grid-template-columns:1fr}.radar-wrap{grid-template-columns:1fr}main{padding:16px 14px 90px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Curiosité<small>Comprendre le monde, vraiment.</small></div><div class="header-right">ÉDITION 4.0<br>APPRENDRE · RELIER · QUESTIONNER</div></header>
+<main>
+<nav id="nav">
+<button data-page="home" class="active">Aujourd’hui</button><button data-page="diagnostic">Diagnostic</button><button data-page="profile">Mon radar</button><button data-page="learn">Explorer</button><button data-page="library">Bibliothèque</button>
+</nav>
+<section id="home" class="page">
+<div class="hero"><div><div class="eyebrow">Votre parcours commence ici</div><h1>Ne plus seulement savoir.<br>Apprendre à comprendre.</h1><p>Des questions qui font réfléchir, des exercices variés et des connaissances reliées entre elles. Dix minutes pour aiguiser votre regard sur le monde.</p><button class="btn" onclick="startSession()">Commencer ma séance <span>→</span></button></div><div class="hero-mark"><strong id="streak">0</strong><span>séance(s) terminée(s)</span><hr style="border-color:#ffffff30"><strong id="score">0%</strong><span>de bonnes réponses</span></div></div>
+<div class="grid">
+<div class="card"><div class="eyebrow">Votre prochaine étape</div><h2 id="nextTitle">Faire le diagnostic</h2><p id="nextText">Quelques questions pour établir un premier profil de connaissances et de raisonnement.</p><button class="btn secondary" onclick="go('diagnostic')">Évaluer mon niveau</button></div>
+<div class="card soft"><div class="eyebrow">La question du jour</div><h3>Une décision européenne peut-elle transformer un chantier électrique local ?</h3><p>Reliez institutions, droit, financement et réseau électrique à partir d’un cas concret.</p><button class="btn ghost" onclick="go('learn')">Explorer le sujet</button></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="row"><div><div class="eyebrow">Votre progression</div><h3>Un apprentissage qui se construit</h3></div><span class="pill" id="progressLabel">0 / 12</span></div><div class="progress"><span id="overallProgress" style="width:0%"></span></div><p class="small">Le diagnostic affine votre profil. Vos réponses et vos objectifs sont conservés sur cet appareil.</p></div>
+</section>
+<section id="diagnostic" class="page hidden">
+<div class="eyebrow">Étape 01 · Point de départ</div><h1>Votre regard sur le monde.</h1><p>Ce diagnostic explore plusieurs domaines. Il ne s’agit pas d’un examen : expliquez votre raisonnement, même si vous hésitez.</p>
+<div class="card" id="diagCard"><div class="row"><span class="pill" id="diagCount">Question 1 / 8</span><span class="small muted" id="diagDomain">Économie</span></div><h2 id="diagQuestion" style="margin-top:16px"></h2><div id="diagAnswers"></div><div id="diagFeedback" class="feedback hidden"></div><button id="diagNext" class="btn" onclick="nextDiagnostic()" disabled>Valider et continuer</button></div>
+</section>
+<section id="profile" class="page hidden">
+<div class="eyebrow">Étape 02 · Votre boussole</div><h1>Votre radar de connaissances.</h1><p>Le niveau estimé évoluera au fil des activités. Ajustez vos objectifs : l’application donnera davantage de place aux domaines que vous souhaitez développer.</p>
+<div class="card radar-wrap"><canvas id="radar" width="420" height="360"></canvas><div><h3>Vos objectifs</h3><p class="small">Réglez l’importance de chaque domaine.</p><div id="goals"></div><button class="btn" onclick="saveGoals()">Enregistrer mes objectifs</button></div></div>
+<div class="card" style="margin-top:14px"><h3>Comment lire ce radar ?</h3><p>Le niveau est une estimation indicative, pas une mesure scientifique. Il combine vos réponses aux questions et vos exercices. Les objectifs indiquent ce que vous souhaitez travailler davantage.</p></div>
+</section>
+<section id="learn" class="page hidden">
+<div class="eyebrow">Étape 03 · Apprendre en faisant</div><h1>Explorer et s’entraîner.</h1><p>Des formats différents pour comprendre, argumenter et faire des liens.</p>
+<div class="grid" id="activityGrid">
+<div class="card"><span class="pill">Cas concret</span><h3>Le réseau électrique européen</h3><p>Pourquoi une ligne HTB dépasse-t-elle le cadre d’un territoire ? Institutions, flux et arbitrages.</p><button class="btn secondary" onclick="startActivity('case')">Faire l’exercice</button></div>
+<div class="card"><span class="pill">Réponse libre</span><h3>Décrypter une dépendance</h3><p>Expliquez pourquoi une ressource stratégique peut devenir un levier de puissance.</p><button class="btn secondary" onclick="startActivity('free')">Répondre</button></div>
+<div class="card"><span class="pill">Fondamentaux</span><h3>Comprendre le PIB</h3><p>Une notion simple, mais souvent mal interprétée.</p><button class="btn secondary" onclick="startActivity('quiz')">S’entraîner</button></div>
+<div class="card"><span class="pill">Esprit critique</span><h3>Fait, interprétation ou prévision ?</h3><p>Apprenez à distinguer ce que l’on sait de ce que l’on suppose.</p><button class="btn secondary" onclick="startActivity('critical')">Tenter l’exercice</button></div>
+</div>
+<div id="activity" class="card hidden" style="margin-top:14px"><div class="row"><span class="pill" id="activityType">Exercice</span><button class="btn ghost" style="margin:0" onclick="closeActivity()">Fermer</button></div><h2 id="activityTitle" style="margin-top:12px"></h2><div id="activityBody"></div></div>
+</section>
+<section id="library" class="page hidden">
+<div class="eyebrow">Votre base de connaissances</div><h1>Bibliothèque vivante.</h1><p>Retrouvez les notions rencontrées pendant les activités. Les contenus sont conçus comme des points d’entrée à approfondir.</p>
+<div class="card"><input id="search" type="text" placeholder="Rechercher une notion…" oninput="renderLibrary()"><div id="libraryList"></div></div>
+</section>
+<footer>Curiosité 4.0 · Prototype local · Vos données restent sur cet appareil</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
